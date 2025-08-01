@@ -1,0 +1,110 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Crop Planner</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f0fff0, #e6ffe6);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 40px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 128, 0, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e8b57;
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #2e8b57;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #246b45;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>AI Crop Planner</h1>
+  <form method="POST" action="/predict">
+    <label for="crop">Crop Type:</label>
+    <input type="text" id="crop" name="crop" required />
+
+    <label for="soil">Soil Type:</label>
+    <input type="text" id="soil" name="soil" required />
+
+    <label for="location">Location:</label>
+    <input type="text" id="location" name="location" required />
+
+    <label for="water">Water Resource Level:</label>
+    <select id="water" name="water" required>
+      <option value="">--Select--</option>
+      <option value="Low">Low</option>
+      <option value="Moderate">Moderate</option>
+      <option value="High">High</option>
+    </select>
+
+    <label for="duration">Crop Duration (in days):</label>
+    <input type="number" id="duration" name="duration" min="1" required />
+
+    <label for="land">Land Area (in acres):</label>
+    <input type="number" id="land" name="land" min="0.1" step="0.1" required />
+
+    <button type="submit">Generate Crop Plan</button>
+  </form>
+</div>
+
+<footer>
+  &copy; 2025 SmartFarm AI | Built with 🌱 for Indian Farmers
+</footer>
+
+</body>
+</html>
